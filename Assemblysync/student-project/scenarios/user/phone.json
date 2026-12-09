@@ -1,0 +1,128 @@
+{
+  "title": "Phone",
+  "custom": true,
+  "machines": [
+    "CNC",
+    "SMT line",
+    "Coating",
+    "Test bench"
+  ],
+  "parts": [
+    {
+      "id": "Frame",
+      "steps": [
+        {
+          "CNC": 9
+        },
+        {
+          "Coating": 5
+        },
+        {
+          "Test bench": 2
+        }
+      ]
+    },
+    {
+      "id": "Back cover",
+      "steps": [
+        {
+          "CNC": 6
+        },
+        {
+          "Coating": 4
+        }
+      ]
+    },
+    {
+      "id": "Mainboard",
+      "steps": [
+        {
+          "SMT line": 7
+        },
+        {
+          "Test bench": 4
+        }
+      ]
+    },
+    {
+      "id": "Sub-board",
+      "steps": [
+        {
+          "SMT line": 4
+        },
+        {
+          "Test bench": 3
+        }
+      ]
+    },
+    {
+      "id": "Camera module",
+      "steps": [
+        {
+          "SMT line": 3
+        },
+        {
+          "Test bench": 3
+        }
+      ]
+    },
+    {
+      "id": "Display",
+      "steps": [
+        {
+          "Test bench": 4
+        },
+        {
+          "Coating": 2
+        }
+      ]
+    },
+    {
+      "id": "Side buttons",
+      "steps": [
+        {
+          "CNC": 3
+        },
+        {
+          "Coating": 2
+        }
+      ]
+    },
+    {
+      "id": "Antenna flex",
+      "steps": [
+        {
+          "SMT line": 2
+        },
+        {
+          "CNC": 2
+        }
+      ]
+    },
+    {
+      "id": "Speaker",
+      "steps": [
+        {
+          "Test bench": 2
+        },
+        {
+          "SMT line": 2
+        }
+      ]
+    }
+  ],
+  "assembly": {
+    "parts": [
+      "Frame",
+      "Back cover",
+      "Mainboard",
+      "Sub-board",
+      "Camera module",
+      "Display",
+      "Side buttons",
+      "Antenna flex",
+      "Speaker"
+    ],
+    "time": 12
+  }
+}

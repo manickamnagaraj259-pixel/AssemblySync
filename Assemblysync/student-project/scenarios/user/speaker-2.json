@@ -1,0 +1,94 @@
+{
+  "title": "Speaker",
+  "custom": true,
+  "machines": [
+    "Station 1",
+    "Station 2",
+    "Station 3"
+  ],
+  "parts": [
+    {
+      "id": "speaker",
+      "steps": [
+        {
+          "Station 1": 5
+        },
+        {
+          "Station 2": 15
+        },
+        {
+          "Station 3": 4
+        }
+      ]
+    },
+    {
+      "id": "bluetooth",
+      "steps": [
+        {
+          "Station 1": 5
+        }
+      ]
+    },
+    {
+      "id": "Amp",
+      "steps": [
+        {
+          "Station 1": 1
+        },
+        {
+          "Station 3": 10
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "steps": [
+        {
+          "Station 1": 5
+        },
+        {
+          "Station 2": 20
+        }
+      ]
+    },
+    {
+      "id": "baterry",
+      "steps": [
+        {
+          "Station 3": 10
+        }
+      ]
+    },
+    {
+      "id": "screw",
+      "steps": [
+        {
+          "Station 2": 15
+        }
+      ]
+    },
+    {
+      "id": "power supply",
+      "steps": [
+        {
+          "Station 2": 10
+        },
+        {
+          "Station 1": 15
+        }
+      ]
+    }
+  ],
+  "assembly": {
+    "parts": [
+      "speaker",
+      "bluetooth",
+      "Amp",
+      "body",
+      "baterry",
+      "screw",
+      "power supply"
+    ],
+    "time": 20
+  }
+}

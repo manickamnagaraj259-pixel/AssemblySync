@@ -1,0 +1,61 @@
+{
+  "title": "speaker",
+  "custom": true,
+  "machines": [
+    "Station 1",
+    "Station 2",
+    "Station 3"
+  ],
+  "parts": [
+    {
+      "id": "blutooth module",
+      "steps": [
+        {
+          "Station 1": 5
+        }
+      ]
+    },
+    {
+      "id": "volume module",
+      "steps": [
+        {
+          "Station 3": 2
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "steps": [
+        {
+          "Station 2": 5
+        }
+      ]
+    },
+    {
+      "id": "speaker module",
+      "steps": [
+        {
+          "Station 1": 10
+        }
+      ]
+    },
+    {
+      "id": "battery",
+      "steps": [
+        {
+          "Station 2": 6
+        }
+      ]
+    }
+  ],
+  "assembly": {
+    "parts": [
+      "blutooth module",
+      "volume module",
+      "body",
+      "speaker module",
+      "battery"
+    ],
+    "time": 10
+  }
+}

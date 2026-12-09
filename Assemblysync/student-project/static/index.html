@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AssemblySync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 20 20" aria-hidden="true">
+        <rect x="2" y="3" width="10" height="4" rx="1"/>
+        <rect x="6" y="8" width="10" height="4" rx="1"/>
+        <rect x="4" y="13" width="14" height="4" rx="1"/>
+      </svg>
+      <span>AssemblySync</span>
+    </div>
+
+    <section class="side-group">
+      <h2 class="side-label">Scenario</h2>
+      <div id="scenarios" class="rows"></div>
+      <button id="btn-new" class="row add">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New product</span>
+      </button>
+    </section>
+
+    <section class="side-group">
+      <h2 class="side-label">Stations</h2>
+      <div id="stations" class="rows"></div>
+    </section>
+
+    <section class="side-group grow">
+      <h2 class="side-label">Parts and routes <span id="part-count" class="meta"></span></h2>
+      <div id="parts" class="parts"></div>
+    </section>
+
+    <p class="floor-rule">One part per station. No space to wait between stations</p>
+  </aside>
+
+  <main class="main">
+    <header class="head">
+      <div>
+        <h1 id="title">Loading</h1>
+        <p class="sub"><span id="subtitle"></span>
+          <button id="btn-edit" class="link">
+            <svg viewBox="0 0 24 24" class="ico"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Edit inputs
+          </button>
+        </p>
+      </div>
+      <div class="actions">
+        <button id="btn-run" class="btn primary">
+          <svg viewBox="0 0 24 24" class="ico"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          Run plan
+        </button>
+        <button id="btn-step" class="btn" disabled>
+          <svg viewBox="0 0 24 24" class="ico"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          Repair one step
+        </button>
+        <button id="btn-all" class="btn" disabled>
+          <svg viewBox="0 0 24 24" class="ico"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></svg>
+          Repair until it runs
+        </button>
+      </div>
+    </header>
+
+    <p id="verdict" class="verdict"><span class="lamp"></span><span id="verdict-text">Press Run plan to schedule the parts and run the plan on the floor</span></p>
+
+    <section class="stats">
+      <div class="stat key">
+        <span class="stat-label">Station idle on the floor</span>
+        <span id="s-idle" class="stat-fig">–</span>
+        <span id="s-idle-note" class="stat-note">minutes, all stations</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Solver promised</span>
+        <span id="s-promised" class="stat-fig">–</span>
+        <span class="stat-note">minutes idle, if parts could wait anywhere</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Makespan</span>
+        <span id="s-makespan" class="stat-fig">–</span>
+        <span id="s-makespan-note" class="stat-note">minutes to assembled product</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Rules added</span>
+        <span id="s-rules" class="stat-fig">0</span>
+        <span id="s-rules-note" class="stat-note">by the repair loop</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card gantt-card">
+        <div class="card-head">
+          <h3 id="gantt-title">Floor run</h3>
+          <div class="seg" role="tablist">
+            <button data-view="floor" class="on">Floor run</button>
+            <button data-view="plan">Solver plan</button>
+            <button data-view="first">Before repair</button>
+          </div>
+        </div>
+        <div id="gantt" class="gantt"></div>
+        <div class="legend">
+          <span><i class="sw proc"></i>Machining</span>
+          <span><i class="sw blocked"></i>Blocked, holding a finished part</span>
+          <span><i class="sw cyc"></i>Part in the circular wait</span>
+          <span><i class="sw asm"></i>Assembly</span>
+        </div>
+      </article>
+
+      <div class="side-col">
+        <article class="card">
+          <div class="card-head"><h3>Who waits for whom</h3><span id="graph-meta" class="meta"></span></div>
+          <div id="graph" class="graph"></div>
+          <ul id="edges" class="edges"></ul>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>Repair rules</h3><span id="rules-meta" class="meta"></span></div>
+          <ol id="rules" class="rules"></ol>
+          <div id="tried" class="tried"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="editor" class="editor" aria-labelledby="ed-title">
+  <form id="ed-form" novalidate>
+    <header class="ed-head">
+      <div>
+        <h2 id="ed-title">New product</h2>
+        <p id="ed-note" class="sub">Name the stations, then give each part its route and minutes per step</p>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+
+    <div class="ed-body">
+      <div class="ed-fields">
+        <label class="field grow">
+          <span>Product name</span>
+          <input id="ed-name" type="text" maxlength="40" placeholder="Phone" autocomplete="off">
+        </label>
+        <label class="field narrow">
+          <span>Final assembly, min</span>
+          <input id="ed-asm" type="number" min="0" max="999" step="1">
+        </label>
+      </div>
+
+      <section class="ed-section">
+        <div class="ed-section-head">
+          <h3>Stations</h3>
+          <span class="meta">one part at a time each</span>
+        </div>
+        <div class="chips" id="ed-stations"></div>
+        <div class="add-station">
+          <input id="ed-station-input" type="text" maxlength="40" placeholder="Station name, like CNC or SMT line" autocomplete="off">
+          <button type="button" id="ed-station-add" class="btn small">Add station</button>
+        </div>
+      </section>
+
+      <section class="ed-section">
+        <div class="ed-section-head">
+          <h3>Parts and routes</h3>
+          <span class="meta" id="ed-count"></span>
+          <button type="button" id="ed-sample" class="link push">Fill with a phone example</button>
+        </div>
+        <div id="ed-parts" class="ed-parts"></div>
+        <button type="button" id="ed-add-part" class="btn small ghost">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 5v14M5 12h14"/></svg>
+          Add part
+        </button>
+      </section>
+    </div>
+
+    <footer class="ed-foot">
+      <button type="button" id="ed-delete" class="link danger">Delete product</button>
+      <p id="ed-error" class="ed-error" role="alert"></p>
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="button" class="btn" id="ed-copy" hidden>Save as new product</button>
+      <button type="submit" class="btn primary" id="ed-save">Save and run</button>
+    </footer>
+  </form>
+</dialog>
+<script src="/static/editor.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

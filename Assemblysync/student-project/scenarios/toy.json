@@ -1,0 +1,9 @@
+{
+  "title": "Toy: two crossing parts",
+  "machines": ["M1", "M2"],
+  "parts": [
+    {"id": "P1", "steps": [{"M1": 3}, {"M2": 2}]},
+    {"id": "P2", "steps": [{"M2": 2}, {"M1": 4}]}
+  ],
+  "assembly": {"parts": ["P1", "P2"], "time": 0}
+}
